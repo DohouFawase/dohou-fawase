@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Sparkles } from "lucide-react";
 import { createClient } from "@/utils/supabase/client";
 import { useLanguage } from "@/context/LanguageProvider";
@@ -11,6 +12,10 @@ type Project = {
   title_en?: string | null;
   description: string | null;
   description_en?: string | null;
+  architecture?: string | null;
+  performance?: string | null;
+  technical_choices?: string | null;
+  results?: string | null;
   image_url: string | null;
   stack: string[] | string | null;
   project_url: string | null;
@@ -311,6 +316,12 @@ export default function Work() {
                     )}
 
                     <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-black/8 pt-5">
+                      <Link
+                        href={`/projects/${project.id}`}
+                        className="inline-flex items-center gap-2 rounded-full border border-black/15 px-4 py-2.5 text-[11px] font-semibold text-black transition hover:border-orange-600 hover:text-orange-700"
+                      >
+                        {en ? "Project details" : "Détails du projet"} <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
                       {(project.project_url || project.github_url) && (
                         <a
                           href={project.project_url || project.github_url || undefined}

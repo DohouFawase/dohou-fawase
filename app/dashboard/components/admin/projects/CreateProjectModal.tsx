@@ -10,6 +10,10 @@ export interface Project {
   title_en?: string | null;
   description?: string;
   description_en?: string | null;
+  architecture?: string | null;
+  performance?: string | null;
+  technical_choices?: string | null;
+  results?: string | null;
   image_url?: string;
   project_url?: string;
   github_url?: string;
@@ -110,6 +114,23 @@ export function ProjectModal({ projectToEdit, isOpen, onClose }: ProjectModalPro
           <div className="space-y-2">
             <label className="text-xs font-semibold text-neutral-700">Description (English)</label>
             <textarea name="description_en" rows={3} defaultValue={projectToEdit?.description_en || ""} placeholder="English project description (optional)" className="w-full resize-y rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition placeholder:text-neutral-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+          </div>
+
+          <div className="rounded-2xl border border-orange-100 bg-orange-50/40 p-4 sm:p-5">
+            <p className="mb-4 text-xs font-bold uppercase tracking-wider text-orange-800">Détails du projet</p>
+            <div className="space-y-4">
+              {([
+                ["architecture", "Architecture"],
+                ["performance", "Performances"],
+                ["technical_choices", "Choix techniques"],
+                ["results", "Résultats"],
+              ] as const).map(([name, label]) => (
+                <div key={name} className="space-y-2">
+                  <label htmlFor={`project-${name}`} className="text-xs font-semibold text-neutral-700">{label}</label>
+                  <textarea id={`project-${name}`} name={name} rows={3} defaultValue={projectToEdit?.[name] || ""} placeholder={`Décris ${label.toLowerCase()} du projet...`} className="w-full resize-y rounded-xl border border-neutral-200 bg-white px-3.5 py-2.5 text-sm shadow-sm outline-none transition placeholder:text-neutral-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100" />
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* Stack Technologique */}
