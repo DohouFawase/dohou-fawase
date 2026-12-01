@@ -15,6 +15,11 @@ export async function createProjectAction(formData: FormData) {
   const performance = ((formData.get("performance") as string) || "").trim() || null;
   const technical_choices = ((formData.get("technical_choices") as string) || "").trim() || null;
   const results = ((formData.get("results") as string) || "").trim() || null;
+  const context = ((formData.get("context") as string) || "").trim() || null;
+  const use_cases = ((formData.get("use_cases") as string) || "").trim() || null;
+  const key_features = ((formData.get("key_features") as string) || "").trim() || null;
+  const contribution = ((formData.get("contribution") as string) || "").trim() || null;
+  const challenges = ((formData.get("challenges") as string) || "").trim() || null;
   const image_url = formData.get("image_url") as string;
   const project_url = formData.get("project_url") as string;
   const github_url = formData.get("github_url") as string;
@@ -34,6 +39,11 @@ export async function createProjectAction(formData: FormData) {
     performance,
     technical_choices,
     results,
+    context,
+    use_cases,
+    key_features,
+    contribution,
+    challenges,
     image_url,
     project_url,
     github_url,
@@ -61,6 +71,11 @@ export async function updateProjectAction(id: string, formData: FormData) {
   const performance = ((formData.get("performance") as string) || "").trim() || null;
   const technical_choices = ((formData.get("technical_choices") as string) || "").trim() || null;
   const results = ((formData.get("results") as string) || "").trim() || null;
+  const context = ((formData.get("context") as string) || "").trim() || null;
+  const use_cases = ((formData.get("use_cases") as string) || "").trim() || null;
+  const key_features = ((formData.get("key_features") as string) || "").trim() || null;
+  const contribution = ((formData.get("contribution") as string) || "").trim() || null;
+  const challenges = ((formData.get("challenges") as string) || "").trim() || null;
   const image_url = formData.get("image_url") as string;
   const project_url = formData.get("project_url") as string;
   const github_url = formData.get("github_url") as string;
@@ -82,6 +97,11 @@ export async function updateProjectAction(id: string, formData: FormData) {
       performance,
       technical_choices,
       results,
+      context,
+      use_cases,
+      key_features,
+      contribution,
+      challenges,
       image_url,
       project_url,
       github_url,

@@ -18,6 +18,11 @@ type Project = {
   performance?: string | null;
   technical_choices?: string | null;
   results?: string | null;
+  context?: string | null;
+  use_cases?: string | null;
+  key_features?: string | null;
+  contribution?: string | null;
+  challenges?: string | null;
 };
 
 function parseStack(stack: Project["stack"]): string[] {
@@ -39,10 +44,15 @@ export default function ProjectDetails({ project }: { project: Project }) {
   const description = en ? project.description_en?.trim() || project.description : project.description;
   const stack = parseStack(project.stack);
   const sections = [
-    { title: en ? "Architecture" : "Architecture", content: project.architecture, number: "01" },
-    { title: en ? "Performance" : "Performances", content: project.performance, number: "02" },
-    { title: en ? "Technical choices" : "Choix techniques", content: project.technical_choices, number: "03" },
-    { title: en ? "Results" : "Résultats", content: project.results, number: "04" },
+    { title: en ? "Context and needs" : "Contexte et besoin", content: project.context, number: "01" },
+    { title: en ? "Use cases" : "Cas d’utilisation", content: project.use_cases, number: "02" },
+    { title: en ? "Key features" : "Fonctionnalités clés", content: project.key_features, number: "03" },
+    { title: en ? "Architecture" : "Architecture", content: project.architecture, number: "04" },
+    { title: en ? "Performance" : "Performances", content: project.performance, number: "05" },
+    { title: en ? "Technical choices" : "Choix techniques", content: project.technical_choices, number: "06" },
+    { title: en ? "My contribution" : "Ma contribution", content: project.contribution, number: "07" },
+    { title: en ? "Challenges and solutions" : "Défis rencontrés et solutions", content: project.challenges, number: "08" },
+    { title: en ? "Results" : "Résultats", content: project.results, number: "09" },
   ];
 
   return (
