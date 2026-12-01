@@ -11,6 +11,10 @@ export async function createProjectAction(formData: FormData) {
   const title_en = ((formData.get("title_en") as string) || "").trim() || null;
   const description = formData.get("description") as string;
   const description_en = ((formData.get("description_en") as string) || "").trim() || null;
+  const architecture = ((formData.get("architecture") as string) || "").trim() || null;
+  const performance = ((formData.get("performance") as string) || "").trim() || null;
+  const technical_choices = ((formData.get("technical_choices") as string) || "").trim() || null;
+  const results = ((formData.get("results") as string) || "").trim() || null;
   const image_url = formData.get("image_url") as string;
   const project_url = formData.get("project_url") as string;
   const github_url = formData.get("github_url") as string;
@@ -26,6 +30,10 @@ export async function createProjectAction(formData: FormData) {
     title_en,
     description,
     description_en,
+    architecture,
+    performance,
+    technical_choices,
+    results,
     image_url,
     project_url,
     github_url,
@@ -49,6 +57,10 @@ export async function updateProjectAction(id: string, formData: FormData) {
   const title_en = ((formData.get("title_en") as string) || "").trim() || null;
   const description = formData.get("description") as string;
   const description_en = ((formData.get("description_en") as string) || "").trim() || null;
+  const architecture = ((formData.get("architecture") as string) || "").trim() || null;
+  const performance = ((formData.get("performance") as string) || "").trim() || null;
+  const technical_choices = ((formData.get("technical_choices") as string) || "").trim() || null;
+  const results = ((formData.get("results") as string) || "").trim() || null;
   const image_url = formData.get("image_url") as string;
   const project_url = formData.get("project_url") as string;
   const github_url = formData.get("github_url") as string;
@@ -66,6 +78,10 @@ export async function updateProjectAction(id: string, formData: FormData) {
       title_en,
       description,
       description_en,
+      architecture,
+      performance,
+      technical_choices,
+      results,
       image_url,
       project_url,
       github_url,
