@@ -14,6 +14,11 @@ export interface Project {
   performance?: string | null;
   technical_choices?: string | null;
   results?: string | null;
+  context?: string | null;
+  use_cases?: string | null;
+  key_features?: string | null;
+  contribution?: string | null;
+  challenges?: string | null;
   image_url?: string;
   project_url?: string;
   github_url?: string;
@@ -124,6 +129,11 @@ export function ProjectModal({ projectToEdit, isOpen, onClose }: ProjectModalPro
                 ["performance", "Performances"],
                 ["technical_choices", "Choix techniques"],
                 ["results", "Résultats"],
+                ["context", "Contexte et besoin"],
+                ["use_cases", "Cas d’utilisation"],
+                ["key_features", "Fonctionnalités clés"],
+                ["contribution", "Ma contribution"],
+                ["challenges", "Défis rencontrés et solutions"],
               ] as const).map(([name, label]) => (
                 <div key={name} className="space-y-2">
                   <label htmlFor={`project-${name}`} className="text-xs font-semibold text-neutral-700">{label}</label>
